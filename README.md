@@ -9,16 +9,17 @@ probability weighting, diagnostics, weighted pooled discrete-time outcome
 models, standardization, and weighted Kaplan-Meier and Aalen-Johansen
 estimation.
 
-The repository accompanies **TTE version 1.1.1**, the first CRAN release.
+This companion repository accompanies **TTE version 1.1.1**, the first CRAN
+release. It provides the worked-example scripts and a PDF version of the
+accompanying tutorial and methodological guide.
 
-- Package website: <https://github.com/nomahi/TTE/>
-- CRAN: <https://CRAN.R-project.org/package=TTE>
-- PDF manual: <https://cran.r-project.org/web/packages/TTE/TTE.pdf>
-- Vignette: <https://github.com/nomahi/TTE/blob/main/vignette.pdf>
+- CRAN package: <https://CRAN.R-project.org/package=TTE>
+- CRAN reference manual: <https://cran.r-project.org/web/packages/TTE/TTE.pdf>
+- GitHub repository: <https://github.com/nomahi/TTE/>
 
 ## Installation
 
-Install the CRAN release with:
+Install the stable CRAN release with:
 
 ```r
 install.packages("TTE")

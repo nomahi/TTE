@@ -44,7 +44,7 @@
 # =============================================================================
 
 
-# Install once after the package becomes available on CRAN:
+# Install once from CRAN:
 # install.packages("TTE")
 
 library("TTE")
