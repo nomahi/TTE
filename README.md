@@ -16,6 +16,7 @@ accompanying tutorial and methodological guide.
 - CRAN package: <https://CRAN.R-project.org/package=TTE>
 - CRAN reference manual: <https://cran.r-project.org/web/packages/TTE/TTE.pdf>
 - GitHub repository: <https://github.com/nomahi/TTE/>
+- Tutorial and Methodological Guide: <http://arxiv.org/abs/2608.01625>
 
 ## Installation
 
