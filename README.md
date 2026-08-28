@@ -214,7 +214,8 @@ sample is generally preferable to treating estimated weights as fixed.
 
 - Noma H, Goto A, Sugimoto T, Sunada H, Oda F, Maeda M, Fukuda H.
   *Real-world effectiveness of SGLT2 inhibitors in adults aged 75 years or
-  older: a target trial emulation.* Age and Ageing. 2026; in press.
+  older: a target trial emulation.* Age and Ageing. 2026; 55, afag246.
+  <https://doi.org/10.1093/ageing/afag246>
 - Noma H, Kurita N, Fukuma S, Fujisawa T, Oda F, Maeda M, Fukuda H.
   *Heart failure and renal outcomes with angiotensin receptor blockers
   compared with calcium channel blockers in patients with chronic kidney
