@@ -9,9 +9,9 @@ probability weighting, diagnostics, weighted pooled discrete-time outcome
 models, standardization, and weighted Kaplan-Meier and Aalen-Johansen
 estimation.
 
-This companion repository accompanies **TTE version 1.1.2**, the first CRAN
-release. It provides the worked-example scripts and a PDF version of the
-accompanying tutorial and methodological guide.
+This companion repository accompanies **TTE version 1.1.2**. It provides the
+worked-example scripts and a PDF version of the accompanying tutorial and
+methodological guide.
 
 - CRAN package: <https://CRAN.R-project.org/package=TTE>
 - CRAN reference manual: <https://cran.r-project.org/web/packages/TTE/TTE.pdf>
@@ -172,15 +172,44 @@ weighted Aalen-Johansen curves, and per-protocol estimation.
 
 ## Follow-up time and curve display
 
-Person-period interval indices are stored from zero internally. Public
-summaries use elapsed follow-up time. Thus, with `times = 0:59`:
+Person-period interval indices are stored from zero internally, whereas
+public summaries use elapsed follow-up time. Thus, `times = 0:59`
+represents 60 follow-up intervals, and
 
 ```r
 summary(std, horizon = 60)
+```
+
+reports a model-based standardized estimate after 60 follow-up intervals.
+
+For a weighted Kaplan-Meier or Aalen-Johansen curve, the requested summary
+time must also lie within the follow-up represented in the fitted curve
+object. For example,
+
+```r
 summary(km, time = 60)
 ```
 
-both report results after 60 follow-up intervals.
+reports the estimate after 60 follow-up intervals only when the curve
+contains follow-up through that time.
+
+Calling
+
+```r
+summary(km)
+```
+
+without specifying `time` returns the estimate at the latest available
+follow-up represented in the curve.
+
+This distinction is particularly relevant for per-protocol analyses.
+Artificial censoring for deviation from the assigned treatment strategy can
+shorten the observed per-protocol risk set, even when model-based
+standardization is evaluated on a longer prespecified time grid. Consequently,
+a standardized estimate may be available at a later horizon than a direct
+weighted Kaplan-Meier or Aalen-Johansen estimate. Late per-protocol estimates
+should therefore be interpreted together with the corresponding risk-set and
+weight diagnostics.
 
 Weighted Kaplan-Meier and Aalen-Johansen curves are displayed as
 right-continuous step functions.
@@ -216,6 +245,7 @@ sample is generally preferable to treating estimated weights as fixed.
   *Real-world effectiveness of SGLT2 inhibitors in adults aged 75 years or
   older: a target trial emulation.* Age and Ageing. 2026; 55, afag246.
   <https://doi.org/10.1093/ageing/afag246>
+
 - Noma H, Kurita N, Fukuma S, Fujisawa T, Oda F, Maeda M, Fukuda H.
   *Heart failure and renal outcomes with angiotensin receptor blockers
   compared with calcium channel blockers in patients with chronic kidney
