@@ -536,6 +536,13 @@ confint(fit_death_pp, parm = "A", eform = TRUE)
 # The fitted PP outcome model is standardized over the original baseline
 # population to estimate the cumulative risk under sustained DPP-4i and sustained
 # SGLT2i strategies.
+#
+# Model-based standardization can be evaluated on the requested time grid.
+# In a PP analysis, however, artificial censoring may shorten the follow-up
+# represented in the observed PP risk set. Therefore, a later standardized
+# horizon may extend beyond the follow-up available for a direct weighted
+# Kaplan-Meier curve. Late PP estimates should be interpreted together with
+# the corresponding risk-set diagnostics.
 
 std_death_pp <- std_tte(
   fit_death_pp,
@@ -573,7 +580,11 @@ km_death_pp <- curve_tte(
 )
 
 summary(km_death_pp, time = 36)
-summary(km_death_pp, time = 60)
+
+# With artificial censoring, the direct PP curve may end before 60 months.
+# Omitting `time` returns the estimate at the latest follow-up represented
+# in the PP curve (50 months in the bundled synthetic dataset).
+summary(km_death_pp)
 
 plot(km_death_pp, measure = "risk")
 
