@@ -572,6 +572,13 @@ confint(fit_death_pp, parm = "A", eform = TRUE)
 #
 # The two PP cause-specific models are combined to estimate the
 # heart-failure CIF under sustained CCB and sustained ARB strategies.
+#
+# Model-based standardization can be evaluated on the requested time grid.
+# In a PP analysis, however, artificial censoring may shorten the follow-up
+# represented in the observed PP risk set. Therefore, a later standardized
+# horizon may extend beyond the follow-up available for a direct weighted
+# Aalen-Johansen curve. Late PP estimates should be interpreted together with
+# the corresponding risk-set diagnostics.
 
 std_hf_pp <- std_tte(
   fit_hf_pp,
@@ -610,7 +617,13 @@ aj_hf_pp <- curve_tte(
   trial = trial
 )
 
-summary(aj_hf_pp, time = 60)
+summary(aj_hf_pp, time = 36)
+
+# With artificial censoring, the direct PP curve may end before 60 months.
+# Omitting `time` returns the estimate at the latest follow-up represented
+# in the PP curve (52 months in the bundled synthetic dataset).
+summary(aj_hf_pp)
+
 plot(aj_hf_pp, measure = "risk")
 
 
