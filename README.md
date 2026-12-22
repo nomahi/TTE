@@ -9,7 +9,7 @@ probability weighting, diagnostics, weighted pooled discrete-time outcome
 models, standardization, and weighted Kaplan-Meier and Aalen-Johansen
 estimation.
 
-This companion repository accompanies **TTE version 1.1.2**. It provides the
+This companion repository accompanies **TTE version 1.1.3**. It provides the
 worked-example scripts and a PDF version of the accompanying tutorial and
 methodological guide.
 
