@@ -40,7 +40,7 @@
 # It emphasizes cause-specific hazards, standardized cumulative incidence
 # functions, and weighted Aalen-Johansen curves.
 #
-# TTE version 1.1.1 or later is assumed.
+# Tested with TTE version 1.1.3.
 # =============================================================================
 
 
@@ -620,8 +620,9 @@ aj_hf_pp <- curve_tte(
 summary(aj_hf_pp, time = 36)
 
 # With artificial censoring, the direct PP curve may end before 60 months.
-# Omitting `time` returns the estimate at the latest follow-up represented
-# in the PP curve (52 months in the bundled synthetic dataset).
+# Omitting `time` returns each group's estimate at its own last interval
+# (45 months for ARB and 52 months for CCB).
+# Use the 36-month summary above to compare groups at the same time.
 summary(aj_hf_pp)
 
 plot(aj_hf_pp, measure = "risk")

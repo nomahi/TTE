@@ -33,7 +33,7 @@
 # data. The reference weights bundled in the dataset are used only in the
 # optional comparison at the end.
 #
-# TTE version 1.1.1 or later is assumed.
+# Tested with TTE version 1.1.3.
 # =============================================================================
 
 
@@ -582,8 +582,9 @@ km_death_pp <- curve_tte(
 summary(km_death_pp, time = 36)
 
 # With artificial censoring, the direct PP curve may end before 60 months.
-# Omitting `time` returns the estimate at the latest follow-up represented
-# in the PP curve (50 months in the bundled synthetic dataset).
+# Omitting `time` returns each group's estimate at its own last interval
+# (50 months for DPP-4i and 49 months for SGLT2i).
+# Use the 36-month summary above to compare groups at the same time.
 summary(km_death_pp)
 
 plot(km_death_pp, measure = "risk")
